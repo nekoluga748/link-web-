@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - XXXXXX</title>
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="navbar-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3A4750"/>
+            <path d="M9 24 A7 7 0 0 1 9 10" stroke="#35606F" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="9" y1="17" x2="23" y2="10" stroke="#F4F6F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="9" cy="17" r="2.6" fill="#F4F6F6"/>
+            <circle cx="23" cy="10" r="2.2" fill="#F4F6F6"/>
+          </svg>
+        </span>
+        <span class="navbar-name">Web Name</span>
+      </div>
+      <button class="navbar-toggle" aria-label="選單" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signin.html" class="active">Sign In</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container" style="padding-top: var(--space-3xl); padding-bottom: var(--space-3xl);">
+      <form class="form-card" id="signin-form" onsubmit="event.preventDefault();">
+        <h1>Sign In</h1>
+        <p class="form-subtitle">登入您的帳號</p>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="••••••••" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-outline" id="btn-register">Register</button>
+        </div>
+
+        <p class="form-footer">
+          登入／註冊。
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 XXXXXX · All rights reserved</footer>
+
+  <button class="chatbot-fab" id="chatbot-fab" aria-label="開啟聊天" type="button">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#eaf0f1" stroke="#4A7C96" stroke-width="2"/>
+      <circle cx="32" cy="28" r="12" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="27" cy="26" r="2.2" fill="#3A4750"/>
+      <circle cx="37" cy="26" r="2.2" fill="#3A4750"/>
+      <path d="M27 32 Q32 36 37 32" stroke="#3A4750" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="42" width="20" height="10" rx="3" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="28" cy="47" r="1.5" fill="#4A7C96"/>
+      <circle cx="36" cy="47" r="1.5" fill="#4A7C96"/>
+    </svg>
+  </button>
+
+  <div class="chatbot-overlay" id="chatbot-overlay"></div>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="聊天視窗">
+    <div class="chatbot-header">
+      <div class="chatbot-header-title">
+        <span class="avatar">🤖</span>
+        <span>AI Assistant</span>
+      </div>
+      <button class="btn-close" id="chatbot-close" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div class="chatbot-quick">
+      <div class="chatbot-quick-label">常見問題</div>
+      <div class="chatbot-quick-list" id="chatbot-quick"></div>
+    </div>
+  </div>
+
+  <script src="src/js/common.standalone.js"></script>
+
+  <!-- 資助我們彈窗 -->
+  <div class="modal-overlay" id="feature-modal-overlay" hidden></div>
+  <div class="modal-box modal-box--donate" id="feature-modal" role="dialog" aria-labelledby="feature-modal-title"
+    hidden>
+    <button type="button" class="modal-close" id="feature-modal-close" aria-label="關閉">✕</button>
+    <h2 id="feature-modal-title">加入會員</h2>
+    <p class="modal-text">資助我們，解鎖優質會員服務</p>
+    <div class="donate-options" id="donate-options">
+      <label class="donate-option">
+        <input type="radio" name="donate-plan" value="10" checked />
+        <span>10 美元 / 月</span>
+      </label>
+      <label class="donate-option">
+        <input type="radio" name="donate-plan" value="50" />
+        <span>50 美元 / 月</span>
+      </label>
+      <label class="donate-option">
+        <input type="radio" name="donate-plan" value="100" />
+        <span>100 美元 / 月</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="feature-modal-cancel">取消</button>
+      <button type="button" class="btn btn-primary" id="feature-modal-confirm">確定</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById("feature-modal-overlay");
+      const modal = document.getElementById("feature-modal");
+
+      const openModal = () => {
+        if (overlay) overlay.hidden = false;
+        if (modal) modal.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+      const closeModal = () => {
+        if (overlay) overlay.hidden = true;
+        if (modal) modal.hidden = true;
+        document.body.style.overflow = "";
+      };
+
+      document.getElementById("btn-register")?.addEventListener("click", openModal);
+      document.getElementById("signin-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        openModal();
+      });
+
+      // ✕ 關閉彈窗
+      document.getElementById("feature-modal-close")?.addEventListener("click", closeModal);
+
+      // 取消 → 關閉網頁（若瀏覽器不允許則關閉彈窗）
+      document.getElementById("feature-modal-cancel")?.addEventListener("click", () => {
+        closeModal();
+      });
+
+      // 確定 → 提示尚未開放，再關閉彈窗
+      document.getElementById("feature-modal-confirm")?.addEventListener("click", () => {
+        alert("尚未開放，敬請期待！");
+        closeModal();
+      });
+
+      overlay?.addEventListener("click", closeModal);
+    })();
+  </script>
+
+</body>
+
+</html>

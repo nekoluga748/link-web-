@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XXXXXX - Home</title>
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+<body>
+
+  <!-- ========== Navbar ========== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="navbar-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3A4750"/>
+            <path d="M9 24 A7 7 0 0 1 9 10" stroke="#35606F" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="9" y1="17" x2="23" y2="10" stroke="#F4F6F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="9" cy="17" r="2.6" fill="#F4F6F6"/>
+            <circle cx="23" cy="10" r="2.2" fill="#F4F6F6"/>
+          </svg>
+        </span>
+        <span class="navbar-name">Web Name</span>
+      </div>
+      <button class="navbar-toggle" aria-label="選單" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <ul class="navbar-menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- ========== Hero：Welcome + 搜尋 ========== -->
+    <section class="hero" id="hero">
+      <!-- Welcome 背景動畫預留 -->
+      <div class="hero-bg-animation" id="home-animation" aria-hidden="true">
+        <div class="hero-bg-animation__slot">［動畫預留］</div>
+      </div>
+      <div class="hero-content">
+      <h1 class="hero-title">Welcome to XXXXXX</h1>
+      <p class="hero-desc">Xxxxx xxxxx xxxxx xxxxxx xxxxxxx xxxxx xxxxxxxxxxx</p>
+
+      <form class="hero-search" id="hero-search-form" action="product.html" method="get">
+        <span class="search-label">搜尋物件：</span>
+        <select name="method" id="search-method" aria-label="搜尋方式">
+          <option value="" selected disabled>搜尋方式</option>
+          <option value="name">名稱</option>
+          <option value="motion">運動特性</option>
+          <option value="usage">用途</option>
+        </select>
+        <select name="item" id="search-item" class="category-select" aria-label="選擇對應項目" disabled>
+          <option value="">請先選擇搜尋方式</option>
+        </select>
+        <button class="btn-search" type="submit">Search</button>
+      </form>
+      </div>
+    </section>
+
+    <!-- ========== 願景 ========== -->
+    <section class="feature-section">
+      <div class="feature-visual">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="img-slot">
+          <span>圖片預留</span>
+        </div>
+      </div>
+      <div class="feature-text">
+        <h2>願景</h2>
+        <p>
+          打造一個以六連桿機構為核心的智慧選型平台，
+          將傳統分散於論文、教科書與設計經驗中的知識加以整合，
+          依機構特性、運動特徵與應用情境建立可搜尋的知識庫，
+          協助使用者依產品需求快速篩選合適的六連桿型式，
+          作為機構設計初期的決策工具，提升設計效率、降低試誤成本。
+        </p>
+        <a href="about.html" class="btn-more">了解更多</a>
+      </div>
+    </section>
+
+    <!-- ========== 產品 ========== -->
+    <section class="feature-section feature-section--reverse">
+      <div class="feature-visual">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="img-slot">
+          <span>圖片預留</span>
+        </div>
+      </div>
+      <div class="feature-text">
+        <h2>六連桿機構（Six-Bar Linkage）</h2>
+        <p>
+          由兩組四連桿組合而成的平面連桿機構，
+          可在單一旋轉輸入下產生近似直線、位移放大、固定軸擺動、
+          複合特殊軌跡或位置姿態導引等多樣運動輸出，
+          常見於自動送料、包裝、印刷、機械手取放與精密定位等應用。
+          本站依「運動輸出特性」分為 5 大類、9 種型式，
+          方便依實際運動需求快速篩選比對，而非僅依學術結構分類。
+        </p>
+        <a href="product.html" class="btn-more">前往查詢列表</a>
+      </div>
+    </section>
+
+    <!-- ========== 連絡我們 ========== -->
+    <section class="feature-section">
+      <div class="feature-visual">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="img-slot">
+          <span>圖片預留</span>
+        </div>
+      </div>
+      <div class="feature-text">
+        <h2>連絡我們</h2>
+        <p>
+          有任何問題或建議，歡迎透過表單或 Email 與我們聯繫。
+        </p>
+        <a href="contact.html" class="btn-more">前往聯絡</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 XXXXXX · All rights reserved</footer>
+
+  <!-- ========== Chatbot ========== -->
+
+  <button class="chatbot-fab" id="chatbot-fab" aria-label="開啟聊天" type="button">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#eaf0f1" stroke="#4A7C96" stroke-width="2"/>
+      <circle cx="32" cy="28" r="12" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="27" cy="26" r="2.2" fill="#3A4750"/>
+      <circle cx="37" cy="26" r="2.2" fill="#3A4750"/>
+      <path d="M27 32 Q32 36 37 32" stroke="#3A4750" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="42" width="20" height="10" rx="3" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="28" cy="47" r="1.5" fill="#4A7C96"/>
+      <circle cx="36" cy="47" r="1.5" fill="#4A7C96"/>
+    </svg>
+  </button>
+
+  <div class="chatbot-overlay" id="chatbot-overlay"></div>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="聊天視窗">
+    <div class="chatbot-header">
+      <div class="chatbot-header-title">
+        <span class="avatar">🤖</span>
+        <span>AI Assistant</span>
+      </div>
+      <button class="btn-close" id="chatbot-close" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div class="chatbot-quick">
+      <div class="chatbot-quick-label">常見問題</div>
+      <div class="chatbot-quick-list" id="chatbot-quick"></div>
+    </div>
+  </div>
+
+  <script src="src/js/common.standalone.js"></script>
+  <script>
+  (function () {
+    var optionsByMethod = {
+      name: {
+        placeholder: "選擇機構名稱",
+        items: [
+          { value: "WIB4", label: "WIB4（Watt I B4）" },
+          { value: "WIT4", label: "WIT4（Watt I T4）" },
+          { value: "WIIB4", label: "WIIB4（Watt II B4）" },
+          { value: "WIIT4", label: "WIIT4（Watt II T4）" },
+          { value: "B4SIII", label: "B4SIII（Stephenson III B4）" },
+          { value: "B5SIII", label: "B5SIII（Stephenson III B5）" },
+          { value: "T4SI", label: "T4SI（Stephenson I T4）" },
+          { value: "T5SII", label: "T5SII（Stephenson II T5）" },
+          { value: "B5SII", label: "B5SII（Stephenson II B5）" }
+        ]
+      },
+      motion: {
+        placeholder: "選擇運動輸出類型",
+        items: [
+          { value: "近似直線／長行程輸出", label: "近似直線／長行程輸出" },
+          { value: "位移放大／複合傳動", label: "位移放大／複合傳動" },
+          { value: "固定軸擺動輸出", label: "固定軸擺動輸出" },
+          { value: "複合特殊軌跡輸出", label: "複合特殊軌跡輸出" },
+          { value: "位置姿態導引輸出", label: "位置姿態導引輸出" }
+        ]
+      },
+      usage: {
+        placeholder: "選擇應用領域",
+        items: [
+          { value: "包裝", label: "包裝／推料／折盒" },
+          { value: "送料", label: "送料／搬運／推送" },
+          { value: "印刷", label: "印刷／紡織" },
+          { value: "機械手", label: "機械手／取放／定位" },
+          { value: "自動組裝", label: "自動組裝／專用機" },
+          { value: "雨刷", label: "雨刷／翻蓋／自動門" },
+          { value: "醫療", label: "醫療／精密定位" }
+        ]
+      }
+    };
+    function fill(itemSelect, method) {
+      if (!itemSelect) return;
+      itemSelect.innerHTML = "";
+      var conf = optionsByMethod[method];
+      if (!conf) {
+        var o = document.createElement("option");
+        o.value = "";
+        o.textContent = "請先選擇搜尋方式";
+        itemSelect.appendChild(o);
+        itemSelect.disabled = true;
+        return;
+      }
+      var ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = conf.placeholder;
+      itemSelect.appendChild(ph);
+      conf.items.forEach(function (it) {
+        var opt = document.createElement("option");
+        opt.value = it.value;
+        opt.textContent = it.label;
+        itemSelect.appendChild(opt);
+      });
+      itemSelect.disabled = false;
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var methodSelect = document.getElementById("search-method");
+      var itemSelect = document.getElementById("search-item");
+      if (methodSelect) {
+        methodSelect.addEventListener("change", function () {
+          fill(itemSelect, methodSelect.value);
+        });
+      }
+      fill(itemSelect, (methodSelect && methodSelect.value) || "");
+    });
+  })();
+  </script>
+
+</body>
+</html>

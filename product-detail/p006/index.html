@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B5SIII（Stephenson III B5） - 商品詳情</title>
+  <link rel="stylesheet" href="../../src/css/main.css" />
+  <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="navbar-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3b7dd8"/>
+            <path d="M8 20 L12 12 L16 18 L20 10 L24 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="navbar-name">Web Name</span>
+      </div>
+      <button class="navbar-toggle" aria-label="選單" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <ul class="navbar-menu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../product.html" class="active">Product</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../signin.html">Sign In</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container product-detail">
+      <a href="../../product.html" class="back-link">← 返回列表</a>
+      <div class="product-detail__layout">
+        <div class="product-detail__img" id="traj-sim-slot" data-todo="three.js trajectory simulation">
+          <span class="placeholder-text">Three.js 軌跡模擬預留<br><small style="opacity:.7">耦桿點路徑動畫（待接入）</small></span>
+        </div>
+        <div class="product-detail__info">
+          <h1 class="product-detail__name">B5SIII（Stephenson III B5）</h1>
+          <p class="product-detail__desc">Stephenson III 型：輸入位於五連桿迴路，雙連桿參與主運動。可形成複合非等速輸出，耦桿曲線自由度高、設計參數多，適合客製化特殊動作。典型應用：包裝、印刷、特殊加工、專用機。</p>
+          <table class="product-detail__table">
+            <tr><th>名稱</th><td>B5SIII（Stephenson III B5）</td></tr>
+            <tr><th>分類</th><td>複合特殊軌跡輸出</td></tr>
+            <tr><th>運動特性</th><td>五連桿迴路輸入 · 複合非等速運動</td></tr>
+            <tr><th>輸入</th><td>旋轉</td></tr>
+            <tr><th>輸出</th><td>複合運動（非等速）</td></tr>
+            <tr><th>主要用途</th><td>包裝設備、印刷設備、特殊加工設備、專用機</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 XXXXXX · All rights reserved</footer>
+
+  <button class="chatbot-fab" id="chatbot-fab" aria-label="開啟聊天" type="button">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#e8f1fb" stroke="#6ba3e8" stroke-width="2"/>
+      <circle cx="32" cy="28" r="12" fill="#dce9f6" stroke="#3b7dd8" stroke-width="1.5"/>
+      <circle cx="27" cy="26" r="2.2" fill="#2c3e50"/>
+      <circle cx="37" cy="26" r="2.2" fill="#2c3e50"/>
+      <path d="M27 32 Q32 36 37 32" stroke="#2c3e50" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="42" width="20" height="10" rx="3" fill="#dce9f6" stroke="#3b7dd8" stroke-width="1.5"/>
+      <circle cx="28" cy="47" r="1.5" fill="#3b7dd8"/>
+      <circle cx="36" cy="47" r="1.5" fill="#3b7dd8"/>
+    </svg>
+  </button>
+
+  <div class="chatbot-overlay" id="chatbot-overlay"></div>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="聊天視窗">
+    <div class="chatbot-header">
+      <div class="chatbot-header-title">
+        <span class="avatar">🤖</span>
+        <span>AI Assistant</span>
+      </div>
+      <button class="btn-close" id="chatbot-close" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div class="chatbot-quick">
+      <div class="chatbot-quick-label">常見問題</div>
+      <div class="chatbot-quick-list" id="chatbot-quick"></div>
+    </div>
+  </div>
+
+  <script src="../../src/js/common.standalone.js"></script>
+</body>
+</html>
