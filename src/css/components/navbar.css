@@ -1,0 +1,172 @@
+/* ===== Navbar（對齊線框：等寬格線） ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+}
+
+.navbar-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.navbar-brand {
+  flex: 0 0 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-md);
+  color: var(--ink);
+  border-right: 1px solid var(--color-border);
+  background: var(--surface);
+  letter-spacing: 0.01em;
+  cursor: default;
+  user-select: none;
+  pointer-events: none; /* 不可點擊 */
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-logo svg {
+  display: block;
+}
+
+.navbar-name {
+  white-space: nowrap;
+}
+
+.navbar-menu {
+  display: flex;
+  flex: 1;
+  height: 100%;
+}
+
+.navbar-menu li {
+  flex: 1;
+  display: flex;
+  border-right: 1px solid var(--color-border-light);
+}
+
+.navbar-menu li:last-child {
+  border-right: none;
+}
+
+.navbar-menu a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--graphite);
+  transition: color var(--transition), background var(--transition);
+}
+
+.navbar-menu a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--signal);
+  transform: translateX(-50%);
+  transition: width var(--transition);
+}
+
+.navbar-menu a:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.navbar-menu a.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.navbar-menu a.active::after,
+.navbar-menu a:hover::after {
+  width: 32%;
+}
+
+.navbar-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-sm);
+  color: var(--ink);
+}
+
+.navbar-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    justify-content: space-between;
+    padding: 0 var(--space-md);
+    align-items: center;
+  }
+
+  .navbar-brand {
+    flex: none;
+    border-right: none;
+    justify-content: flex-start;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-menu li {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-light);
+    flex: none;
+  }
+
+  .navbar-menu a {
+    padding: var(--space-md);
+    justify-content: flex-start;
+  }
+
+  .navbar-menu a::after {
+    left: 16px;
+    bottom: 8px;
+    transform: none;
+  }
+}

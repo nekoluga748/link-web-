@@ -1,0 +1,190 @@
+/* ===== Feature Section：安靜的留白面板 ===== */
+.feature-section {
+  position: relative;
+  min-height: 480px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 64px 6vw;
+  gap: 56px;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+.feature-section + .feature-section {
+  margin-top: 40px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* 反向：文左、圖右 */
+.feature-section--reverse .feature-visual {
+  order: 2;
+}
+
+.feature-section--reverse .feature-text {
+  order: 1;
+}
+
+/* 視覺區：安靜的留白面板，取代原本的橢圓色塊 */
+.feature-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 340px;
+  height: 100%;
+  padding: 0;
+  overflow: visible;
+}
+
+/* 面板本體：單一細邊框 + 極淺陰影，安靜不搶戲 */
+.feature-visual .blob {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--blueprint);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  z-index: 0;
+}
+
+.feature-section--reverse .feature-visual .blob {
+  border-left: 1px solid var(--color-border);
+  border-right: 3px solid var(--blueprint);
+}
+
+/* 圖片預留文字／圖片置於面板內 */
+.feature-visual .img-slot {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--graphite-soft);
+  font-family: var(--font-mono);
+  font-size: var(--font-sm);
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.feature-visual .img-slot span {
+  opacity: 0.85;
+  padding: 16px;
+}
+
+.feature-visual .img-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-sm);
+}
+
+/* 文字區 */
+.feature-text {
+  padding: 8px 8px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.feature-section--reverse .feature-text {
+  margin-left: auto;
+  max-width: 460px;
+}
+
+.feature-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.35;
+}
+
+.feature-text p {
+  font-size: 0.95rem;
+  color: var(--graphite);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.feature-text .btn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 168px;
+  height: 44px;
+  padding: 0 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.feature-text .btn-more:hover {
+  background: var(--blueprint);
+  border-color: var(--blueprint);
+  color: var(--color-white);
+}
+
+@media (max-width: 900px) {
+  .feature-section,
+  .feature-section--reverse {
+    grid-template-columns: 1fr;
+    padding: 40px 6vw 48px;
+    min-height: auto;
+    gap: 32px;
+  }
+
+  .feature-section + .feature-section {
+    margin-top: 24px;
+  }
+
+  .feature-section--reverse .feature-visual {
+    order: -1;
+  }
+
+  .feature-visual {
+    min-height: 240px;
+  }
+
+  .feature-visual .blob {
+    border-left: 1px solid var(--color-border);
+    border-top: 3px solid var(--blueprint);
+  }
+
+  .feature-section--reverse .feature-visual .blob {
+    border-right: 1px solid var(--color-border);
+    border-top: 3px solid var(--blueprint);
+  }
+
+  .feature-text,
+  .feature-section--reverse .feature-text {
+    max-width: none;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .feature-text .btn-more {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product - XXXXXX</title>
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="navbar-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3A4750"/>
+            <path d="M9 24 A7 7 0 0 1 9 10" stroke="#35606F" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="9" y1="17" x2="23" y2="10" stroke="#F4F6F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="9" cy="17" r="2.6" fill="#F4F6F6"/>
+            <circle cx="23" cy="10" r="2.2" fill="#F4F6F6"/>
+          </svg>
+        </span>
+        <span class="navbar-name">Web Name</span>
+      </div>
+      <button class="navbar-toggle" aria-label="選單" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html" class="active">Product</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <div class="product-page-header">
+      <h1>Product</h1>
+      <p>依運動特性快速篩選合適的六連桿型式</p>
+    </div>
+
+    <!-- Search -->
+    <div class="product-search-wrap">
+      <div class="search-bar hero-search">
+        <span class="search-label">搜尋物件：</span>
+        <select id="search-method" name="method" aria-label="搜尋方式">
+          <option value="" selected disabled>搜尋方式</option>
+          <option value="name">名稱</option>
+          <option value="motion">運動特性</option>
+          <option value="usage">用途</option>
+        </select>
+        <select id="search-item" name="item" class="category-select" aria-label="選擇對應項目" disabled>
+          <option value="">請先選擇搜尋方式</option>
+        </select>
+        <button class="btn-search" id="btn-search" type="button">Search</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="product-section">
+      <div class="container">
+        <div class="product-toolbar">
+          <span class="product-result-info" id="product-result-info"></span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 XXXXXX · All rights reserved</footer>
+
+  <button class="chatbot-fab" id="chatbot-fab" aria-label="開啟聊天" type="button">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#eaf0f1" stroke="#4A7C96" stroke-width="2"/>
+      <circle cx="32" cy="28" r="12" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="27" cy="26" r="2.2" fill="#3A4750"/>
+      <circle cx="37" cy="26" r="2.2" fill="#3A4750"/>
+      <path d="M27 32 Q32 36 37 32" stroke="#3A4750" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="42" width="20" height="10" rx="3" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="28" cy="47" r="1.5" fill="#4A7C96"/>
+      <circle cx="36" cy="47" r="1.5" fill="#4A7C96"/>
+    </svg>
+  </button>
+
+  <div class="chatbot-overlay" id="chatbot-overlay"></div>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="聊天視窗">
+    <div class="chatbot-header">
+      <div class="chatbot-header-title">
+        <span class="avatar">🤖</span>
+        <span>AI Assistant</span>
+      </div>
+      <button class="btn-close" id="chatbot-close" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div class="chatbot-quick">
+      <div class="chatbot-quick-label">常見問題</div>
+      <div class="chatbot-quick-list" id="chatbot-quick"></div>
+    </div>
+  </div>
+
+  <script src="src/js/common.standalone.js"></script>
+  <script src="src/js/product.standalone.js"></script>
+</body>
+</html>
