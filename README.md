@@ -1,4 +1,4 @@
-# XXXXXX — 六連桿機構選型平台
+# Web name— 六連桿機構選型平台
 
 Frontend / Backend 分離：前端 Vanilla JS，後端 **Python (Flask)**。  
 目標：依名稱／運動輸出／用途協助使用者快速完成最佳連桿機構選型。
