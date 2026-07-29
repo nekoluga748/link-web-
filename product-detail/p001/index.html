@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WIB4（Watt I B4） - 商品詳情</title>
+  <title>WIB4（Watt I ） - 商品詳情</title>
   <link rel="stylesheet" href="../../src/css/main.css" />
   <link rel="stylesheet" href="detail.css" />
+  <link rel="stylesheet" href="../../src/css/sim/wattI.css" />
 </head>
 <body>
 
@@ -14,8 +15,11 @@
       <div class="navbar-brand">
         <span class="navbar-logo" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3b7dd8"/>
-            <path d="M8 20 L12 12 L16 18 L20 10 L24 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#3A4750"/>
+            <path d="M9 24 A7 7 0 0 1 9 10" stroke="#35606F" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="9" y1="17" x2="23" y2="10" stroke="#F4F6F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="9" cy="17" r="2.6" fill="#F4F6F6"/>
+            <circle cx="23" cy="10" r="2.2" fill="#F4F6F6"/>
           </svg>
         </span>
         <span class="navbar-name">Web Name</span>
@@ -38,9 +42,12 @@
   <main class="page-main">
     <div class="container product-detail">
       <a href="../../product.html" class="back-link">← 返回列表</a>
-      <div class="product-detail__layout">
-        <div class="product-detail__img" id="traj-sim-slot" data-todo="three.js trajectory simulation">
-          <span class="placeholder-text">Three.js 軌跡模擬預留<br><small style="opacity:.7">耦桿點路徑動畫（待接入）</small></span>
+      <div class="product-detail__layout product-detail__layout--sim">
+        <div>
+          <div class="product-detail__sim" id="traj-sim-slot" data-sim="watt-i">
+            <!-- Watt I Three.js 模擬器掛載點 -->
+          </div>
+          <p class="product-detail__sim-note">拖曳旋轉視角 · 滾輪縮放 · 點「參數」調整桿長與軌跡</p>
         </div>
         <div class="product-detail__info">
           <h1 class="product-detail__name">WIB4（Watt I B4）</h1>
@@ -62,19 +69,18 @@
 
   <button class="chatbot-fab" id="chatbot-fab" aria-label="開啟聊天" type="button">
     <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="32" cy="32" r="28" fill="#e8f1fb" stroke="#6ba3e8" stroke-width="2"/>
-      <circle cx="32" cy="28" r="12" fill="#dce9f6" stroke="#3b7dd8" stroke-width="1.5"/>
-      <circle cx="27" cy="26" r="2.2" fill="#2c3e50"/>
-      <circle cx="37" cy="26" r="2.2" fill="#2c3e50"/>
-      <path d="M27 32 Q32 36 37 32" stroke="#2c3e50" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-      <rect x="22" y="42" width="20" height="10" rx="3" fill="#dce9f6" stroke="#3b7dd8" stroke-width="1.5"/>
-      <circle cx="28" cy="47" r="1.5" fill="#3b7dd8"/>
-      <circle cx="36" cy="47" r="1.5" fill="#3b7dd8"/>
+      <circle cx="32" cy="32" r="28" fill="#eaf0f1" stroke="#4A7C96" stroke-width="2"/>
+      <circle cx="32" cy="28" r="12" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="27" cy="26" r="2.2" fill="#3A4750"/>
+      <circle cx="37" cy="26" r="2.2" fill="#3A4750"/>
+      <path d="M27 32 Q32 36 37 32" stroke="#3A4750" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="42" width="20" height="10" rx="3" fill="#ecf0ef" stroke="#3A4750" stroke-width="1.5"/>
+      <circle cx="28" cy="47" r="1.5" fill="#4A7C96"/>
+      <circle cx="36" cy="47" r="1.5" fill="#4A7C96"/>
     </svg>
   </button>
 
   <div class="chatbot-overlay" id="chatbot-overlay"></div>
-
   <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="聊天視窗">
     <div class="chatbot-header">
       <div class="chatbot-header-title">
@@ -90,6 +96,37 @@
     </div>
   </div>
 
+  <!-- Three.js + OrbitControls（CDN） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../../src/js/sim/wattI-simulator.js"></script>
   <script src="../../src/js/common.standalone.js"></script>
+  <script>
+    (function () {
+      function boot() {
+        var slot = document.getElementById("traj-sim-slot");
+        if (!slot) return;
+        if (typeof THREE === "undefined") {
+          slot.innerHTML = '<p class="watt-sim__error">Three.js 載入失敗，請檢查網路或改用本地 vendor。</p>';
+          return;
+        }
+        if (typeof initWattISimulator !== "function") {
+          slot.innerHTML = '<p class="watt-sim__error">模擬器腳本未載入。</p>';
+          return;
+        }
+        try {
+          window.__wattSim = initWattISimulator(slot, { is2DView: true });
+        } catch (err) {
+          console.error(err);
+          slot.innerHTML = '<p class="watt-sim__error">模擬器初始化失敗：' + (err && err.message ? err.message : err) + '</p>';
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
 </body>
 </html>

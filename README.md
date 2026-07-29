@@ -199,36 +199,31 @@ src/assets/home/hero-bg.webp   # 靜態備援
 
 之後可改為 `<video>` 或 canvas，外層已 `position: absolute; inset: 0`。
 
-### 4. Detail 頁 — Three.js 軌跡模擬（TODO）
+### 4. Detail 頁 — Three.js 軌跡模擬（p001 已接入）
 
-每個詳情頁主視覺容器：
+**p001（WIB4）** 已掛載模組化 Watt I 模擬器：
 
-```html
-<div class="product-detail__img" id="traj-sim-slot"
-     data-todo="three.js trajectory simulation">
-  <span class="placeholder-text">Three.js 軌跡模擬預留</span>
-</div>
+| 檔案 | 說明 |
+|------|------|
+| `src/js/sim/wattI-simulator.js` | 運動學 + Three.js 繪製，`initWattISimulator(el)` |
+| `src/css/sim/wattI.css` | 嵌入式操作列／參數面板樣式（對齊主站 token） |
+| `product-detail/p001/index.html` | `#traj-sim-slot` 掛載點 |
+
+**操作（為選型優化）**
+
+- 底列：播放／反向／轉速／清除軌跡／2D·3D／參數
+- 參數面板（預設收合）：預設姿態 chips、軌跡節點勾選、桿長滑桿
+- 預設 2D 正視，方便看近似直線軌跡
+- 拖曳旋轉、滾輪縮放
+
+**其他型式（p002–p009）** 仍為預留框；可複製同一掛載模式並換成對應拓撲求解器。
+
+**離線注意**：目前 Three.js 由 CDN 載入；正式上線可改為：
+
 ```
-
-**建議命名／放置**
-
+src/assets/vendor/three.min.js
+src/assets/vendor/OrbitControls.js
 ```
-src/assets/sim/
-  p001-traj.json          # 軌跡點資料（若預先計算）
-  …
-src/js/sim/
-  trajectory.js           # 共用 Three.js 初始化
-  p001.js                 # 各型專用參數（可選）
-```
-
-**接入步驟（規劃）**
-
-1. 引入 Three.js（CDN 或 `src/assets/vendor/three.min.js`）
-2. 在 `detail.js` 對 `#traj-sim-slot` 建立 scene／camera／renderer
-3. 用機構參數繪製連桿 + 耦桿點路徑動畫
-4. 有靜態預覽圖時可先放 `img`，模擬 ready 後再替換成 `canvas`
-
-外框僅保留製圖網格 + 細邊框，不會與模擬搶視覺。
 
 ### 5. 命名總表（快速對照）
 
