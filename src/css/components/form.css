@@ -1,0 +1,426 @@
+/* ===== Form Components ===== */
+.form-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Contact 專用加大表單 */
+.form-card--lg {
+  max-width: 560px;
+  padding: var(--space-3xl) var(--space-2xl);
+}
+
+.form-card h1 {
+  font-family: var(--font-display);
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.form-card .form-subtitle {
+  text-align: center;
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-group textarea {
+  height: auto;
+  min-height: 160px;
+  padding: 14px;
+  resize: vertical;
+}
+
+.form-card--lg .form-group textarea {
+  min-height: 200px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--color-primary-light);
+  background: var(--color-surface);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: var(--font-sm);
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-primary {
+  background: var(--signal);
+  color: var(--color-white);
+  font-weight: 600;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--signal-deep);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  width: 100%;
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--color-white);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: var(--space-lg);
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.form-footer a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Contact layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-2xl);
+  max-width: 960px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info {
+  padding: var(--space-lg) 0;
+}
+
+.contact-info h2 {
+  font-size: var(--font-md);
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.contact-info p {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.contact-info a {
+  color: var(--color-primary);
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-dark);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--color-nav);
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card,
+  .form-card--lg {
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+
+/* ===== Contact 頁面比例修正 ===== */
+.contact-page {
+  padding: 56px 6vw 80px;
+  background: transparent;
+  min-height: calc(100vh - var(--navbar-height) - 80px);
+}
+
+.contact-page .page-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.contact-page .page-heading h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.contact-page .page-heading p {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(320px, 1.2fr);
+  gap: 48px 64px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info {
+  padding: 24px 8px;
+}
+
+.contact-info h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.contact-info p {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.contact-info a {
+  color: var(--color-primary);
+}
+
+.form-card--lg {
+  max-width: none;
+  width: 100%;
+  padding: 40px 36px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(22, 40, 61, 0.06);
+  border: 1px solid var(--color-border-light);
+}
+
+.form-card--lg .form-group textarea {
+  min-height: 160px;
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-page {
+    padding: 40px 5vw 64px;
+  }
+
+  .form-card--lg {
+    padding: 28px 20px;
+  }
+}
+
+
+/* ===== 功能尚未開放 Modal（含捐款預留） ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 40, 61, 0.32);
+  z-index: 2000;
+}
+
+.modal-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(400px, calc(100vw - 32px));
+  background: var(--color-white);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(22, 40, 61, 0.16);
+  z-index: 2001;
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+
+.modal-box[hidden],
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.modal-box h2 {
+  font-size: 1.15rem;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-bottom: 10px;
+  padding-right: 20px;
+}
+
+.modal-text {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.donation-placeholder {
+  border: 1.5px dashed var(--color-border);
+  border-radius: 10px;
+  padding: 28px 16px;
+  margin-bottom: 18px;
+  background: var(--paper);
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+  letter-spacing: 0.04em;
+}
+
+.modal-box .btn-primary {
+  width: auto;
+  min-width: 120px;
+  margin: 0 auto;
+}
+
+
+/* 資助方案選項 */
+.modal-box--donate {
+  width: min(420px, calc(100vw - 32px));
+}
+
+.donate-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.donate-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--paper);
+  transition: border-color 0.2s, background 0.2s;
+  font-size: var(--font-sm);
+  color: var(--color-text);
+}
+
+.donate-option:has(input:checked) {
+  border-color: var(--blueprint);
+  background: var(--color-accent);
+}
+
+.donate-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-actions .btn {
+  width: auto;
+  min-width: 100px;
+}
+
+.modal-actions .btn-outline {
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.modal-actions .btn-outline:hover {
+  background: var(--paper);
+}

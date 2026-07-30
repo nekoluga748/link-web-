@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watt I 六連桿機構 3D 模擬與軌跡追蹤器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow: hidden; }
+        /* Custom scrollbar for sidebar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(71, 85, 105, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen w-screen relative select-none">
+
+    <!-- Canvas Viewport -->
+    <div id="canvas-container" class="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing"></div>
+
+    <!-- Top Overlay Header -->
+    <header class="absolute top-4 left-4 z-10 flex items-center gap-3 bg-slate-900/80 backdrop-blur-md px-4 py-2.5 rounded-xl border border-slate-800 shadow-xl">
+        <div class="p-2 bg-sky-500/20 text-sky-400 rounded-lg">
+            <i data-lucide="cog" class="w-6 h-6 animate-spin-slow"></i>
+        </div>
+        <div>
+            <h1 class="font-bold text-base tracking-wide text-white flex items-center gap-2">
+                Watt I 六連桿機構 (Watt I Linkage)
+                <span class="text-xs font-normal px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">3D Kinematics</span>
+            </h1>
+            <p class="text-xs text-slate-400">可變桿長 & 多點動態軌跡分析器</p>
+        </div>
+    </header>
+
+    <!-- Top Right Quick View Toggle -->
+    <div class="absolute top-4 right-16 z-10 flex gap-2">
+        <button id="btn-toggle-view" class="px-3 py-2 bg-slate-900/80 backdrop-blur-md hover:bg-slate-800 text-xs font-semibold text-sky-400 border border-slate-800 rounded-xl shadow-lg transition flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span id="text-view-mode">切換 2D 正視角</span>
+        </button>
+    </div>
+
+    <!-- Floating Playback Controls Bar -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 bg-slate-900/85 backdrop-blur-md px-5 py-3 rounded-2xl border border-slate-800 shadow-2xl flex items-center gap-4">
+        <button id="btn-play" class="p-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl transition shadow-lg shadow-sky-600/30 flex items-center justify-center">
+            <i id="icon-play" data-lucide="pause" class="w-5 h-5"></i>
+        </button>
+        <button id="btn-reverse" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl transition" title="反向旋轉">
+            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+        </button>
+        <div class="h-6 w-px bg-slate-800"></div>
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-medium text-slate-400 w-12">轉速:</span>
+            <input type="range" id="slider-speed" min="0.1" max="3" step="0.1" value="1" class="w-24 accent-sky-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <span id="text-speed" class="text-xs text-sky-400 font-mono w-8">1.0x</span>
+        </div>
+        <div class="h-6 w-px bg-slate-800"></div>
+        <button id="btn-clear-trails" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-950/40 hover:text-rose-400 border border-slate-700/60 hover:border-rose-800/50 text-xs font-medium rounded-xl transition flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            清除軌跡
+        </button>
+    </div>
+
+    <!-- Toggle Controls Sidebar Button -->
+    <button id="btn-toggle-sidebar" class="absolute top-4 right-4 z-20 p-2.5 bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md text-slate-200 rounded-xl border border-slate-800 shadow-lg transition">
+        <i data-lucide="sliders" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Sidebar Control Panel -->
+    <aside id="sidebar" class="absolute top-0 right-0 h-full w-80 md:w-96 z-10 bg-slate-900/90 backdrop-blur-xl border-l border-slate-800/80 p-5 overflow-y-auto transition-transform duration-300 shadow-2xl flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mt-12 md:mt-0">
+            <div class="flex items-center gap-2">
+                <i data-lucide="settings-2" class="w-5 h-5 text-sky-400"></i>
+                <h2 class="font-bold text-slate-100 text-sm">參數控制面板</h2>
+            </div>
+            <span id="assembly-status" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">機構組裝正常</span>
+        </div>
+
+        <!-- Preset Configurations -->
+        <div class="space-y-2">
+            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-sky-400"></i> 預設機構姿態
+            </label>
+            <select id="preset-select" class="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl p-2.5 focus:outline-none focus:border-sky-500">
+                <option value="classic">經典 Watt I 直線近似軌跡</option>
+                <option value="figure8">雙環 8 字形軌跡 (Figure-8)</option>
+                <option value="asymmetric">非對稱高升程放大軌跡</option>
+                <option value="compact">緊湊型短行程機構</option>
+            </select>
+        </div>
+
+        <!-- Trajectory Checklist -->
+        <div class="bg-slate-950/60 rounded-xl p-3.5 border border-slate-800/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-sky-400"></i> 選擇欲顯示之運動軌跡
+                </label>
+                <span class="text-[10px] text-slate-500">勾選開關</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+                <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 hover:border-slate-700 cursor-pointer transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
+                        <span class="text-slate-200 font-medium">節點 D (曲柄端點)</span>
+                    </span>
+                    <input type="checkbox" id="chk-trail-D" checked class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 hover:border-slate-700 cursor-pointer transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-amber-400 shadow-sm shadow-amber-400/50"></span>
+                        <span class="text-slate-200 font-medium">節點 K (第一連桿分點)</span>
+                    </span>
+                    <input type="checkbox" id="chk-trail-K" checked class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 hover:border-slate-700 cursor-pointer transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+                        <span class="text-slate-200 font-medium">節點 F (中間搖桿頭)</span>
+                    </span>
+                    <input type="checkbox" id="chk-trail-F" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 hover:border-slate-700 cursor-pointer transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-purple-400 shadow-sm shadow-purple-400/50"></span>
+                        <span class="text-slate-200 font-medium">節點 L (頂部高點/放大點)</span>
+                    </span>
+                    <input type="checkbox" id="chk-trail-L" checked class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-slate-800/60 hover:border-slate-700 cursor-pointer transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50"></span>
+                        <span class="text-slate-200 font-medium">節點 P (KL連桿延長點)</span>
+                    </span>
+                    <input type="checkbox" id="chk-trail-P" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0">
+                </label>
+            </div>
+            
+            <div class="pt-1 flex items-center justify-between text-xs text-slate-400">
+                <span>軌跡保留點數:</span>
+                <input type="range" id="slider-trail-len" min="100" max="1000" step="50" value="500" class="w-28 accent-sky-500 h-1 bg-slate-800 rounded">
+            </div>
+        </div>
+
+        <!-- Link Dimension Sliders -->
+        <div class="space-y-4">
+            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="ruler" class="w-3.5 h-3.5 text-sky-400"></i> 機構幾何長度調整
+            </h3>
+
+            <!-- Group 1: Ground & Crank -->
+            <div class="space-y-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/50">
+                <div class="text-[11px] font-semibold text-sky-400 flex justify-between">
+                    <span>機架與驅動曲柄</span>
+                </div>
+                
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">曲柄長度 (L_AD):</span>
+                        <span id="val-r_crank" class="text-sky-400 font-mono">3.0</span>
+                    </div>
+                    <input type="range" id="param-r_crank" min="1.0" max="6.0" step="0.1" value="3.0" class="w-full accent-sky-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">左基座跨距 (L_AG):</span>
+                        <span id="val-d_AG" class="text-sky-400 font-mono">12.0</span>
+                    </div>
+                    <input type="range" id="param-d_AG" min="6.0" max="20.0" step="0.2" value="12.0" class="w-full accent-sky-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">右基座跨距 (L_GN):</span>
+                        <span id="val-d_GN" class="text-sky-400 font-mono">10.0</span>
+                    </div>
+                    <input type="range" id="param-d_GN" min="4.0" max="18.0" step="0.2" value="10.0" class="w-full accent-sky-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+            </div>
+
+            <!-- Group 2: Loop 1 Links -->
+            <div class="space-y-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/50">
+                <div class="text-[11px] font-semibold text-amber-400">第一組四連桿 (A-D-F-G)</div>
+                
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">中間主連桿 (L_DF):</span>
+                        <span id="val-r_coupler1" class="text-amber-400 font-mono">12.0</span>
+                    </div>
+                    <input type="range" id="param-r_coupler1" min="6.0" max="22.0" step="0.2" value="12.0" class="w-full accent-amber-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">分接點位置 (L_DK):</span>
+                        <span id="val-r_DK" class="text-amber-400 font-mono">6.0</span>
+                    </div>
+                    <input type="range" id="param-r_DK" min="2.0" max="18.0" step="0.2" value="6.0" class="w-full accent-amber-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">第一搖桿長度 (L_GF):</span>
+                        <span id="val-r_rocker1" class="text-amber-400 font-mono">8.0</span>
+                    </div>
+                    <input type="range" id="param-r_rocker1" min="3.0" max="16.0" step="0.2" value="8.0" class="w-full accent-amber-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+            </div>
+
+            <!-- Group 3: Loop 2 Links -->
+            <div class="space-y-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800/50">
+                <div class="text-[11px] font-semibold text-purple-400">第二組連桿與高升頂點 (K-L-N)</div>
+                
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">第二連桿長度 (L_KL):</span>
+                        <span id="val-r_coupler2" class="text-purple-400 font-mono">11.0</span>
+                    </div>
+                    <input type="range" id="param-r_coupler2" min="5.0" max="20.0" step="0.2" value="11.0" class="w-full accent-purple-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">第二搖桿長度 (L_NL):</span>
+                        <span id="val-r_rocker2" class="text-purple-400 font-mono">10.0</span>
+                    </div>
+                    <input type="range" id="param-r_rocker2" min="4.0" max="18.0" step="0.2" value="10.0" class="w-full accent-purple-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Node 2D Labels Overlay -->
+    <div id="labels-container" class="absolute inset-0 pointer-events-none z-10"></div>
+
+    <script>
+        // --- 1. System State & Parameters ---
+        const params = {
+            // Pivots
+            d_AG: 12.0,      // Ground distance A to G
+            d_GN: 10.0,      // Ground distance G to N
+            
+            // Loop 1
+            r_crank: 3.0,    // L_AD
+            r_coupler1: 12.0,// L_DF
+            r_DK: 6.0,       // L_DK (K on link DF)
+            r_rocker1: 8.0,  // L_GF
+
+            // Loop 2
+            r_coupler2: 11.0,// L_KL
+            r_rocker2: 10.0, // L_NL
+            r_LP: 4.0,       // Extension point P from L
+
+            // Motion
+            speed: 1.0,
+            direction: 1,
+            isPlaying: true,
+            maxTrailPoints: 500,
+
+            // Trajectory Toggles
+            showTrail_D: true,
+            showTrail_K: true,
+            showTrail_F: false,
+            showTrail_L: true,
+            showTrail_P: false,
+
+            is2DView: false
+        };
+
+        // --- 2. Three.js Scene Setup ---
+        const container = document.getElementById('canvas-container');
+        const labelsContainer = document.getElementById('labels-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0a0f1d);
+        scene.fog = new THREE.FogExp2(0x0a0f1d, 0.012);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(2, 2, 36);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        dirLight.position.set(15, 30, 25);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        const pointLight = new THREE.PointLight(0x38bdf8, 1.5, 60);
+        pointLight.position.set(-10, 10, 15);
+        scene.add(pointLight);
+
+        // Ground Grid Platform
+        const gridHelper = new THREE.GridHelper(60, 60, 0x1e293b, 0x0f172a);
+        gridHelper.rotation.x = Math.PI / 2; // Flat on XY plane for 2D linkage
+        gridHelper.position.z = -1.0;
+        scene.add(gridHelper);
+
+        // --- 3. Materials & Bulletproof Geometry Generators ---
+        const materials = {
+            crank: new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.5, roughness: 0.3 }),      // Rose / Crank
+            coupler1: new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5, roughness: 0.3 }),   // Amber / Main Coupler
+            rocker1: new THREE.MeshStandardMaterial({ color: 0x34d399, metalness: 0.5, roughness: 0.3 }),    // Emerald / Rocker 1
+            coupler2: new THREE.MeshStandardMaterial({ color: 0xc084fc, metalness: 0.5, roughness: 0.3 }),   // Purple / Coupler 2
+            rocker2: new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.5, roughness: 0.3 }),    // Orange / Rocker 2
+            ground: new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.3 }),     // Slate Base
+            jointPin: new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.9, roughness: 0.1 }),   // Chrome / Silver Pin
+            jointCap: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.8, roughness: 0.2 })    // Cyan Highlight
+        };
+
+        /**
+         * Creates a link group aligned along X axis from x = -0.5 to x = +0.5 (Unit Length 1)
+         * Scale X will be updated to exact link distance.
+         */
+        function createLinkMesh(material, height = 0.6, depth = 0.3) {
+            const group = new THREE.Group();
+            
+            // Main rectangular body bar (length 1 along X axis)
+            const barGeo = new THREE.BoxGeometry(1, height, depth);
+            const barMesh = new THREE.Mesh(barGeo, material);
+            barMesh.castShadow = true;
+            barMesh.receiveShadow = true;
+            group.add(barMesh);
+
+            // Rounded end caps at x = -0.5 and x = +0.5
+            const capGeo = new THREE.CylinderGeometry(height / 2, height / 2, depth, 24);
+            capGeo.rotateX(Math.PI / 2); // Align cylinder along Z axis
+            
+            const capLeft = new THREE.Mesh(capGeo, material);
+            capLeft.position.set(-0.5, 0, 0);
+            capLeft.castShadow = true;
+            
+            const capRight = new THREE.Mesh(capGeo, material);
+            capRight.position.set(0.5, 0, 0);
+            capRight.castShadow = true;
+
+            // Decorative Joint Collar Rings
+            const ringGeo = new THREE.CylinderGeometry(height * 0.38, height * 0.38, depth * 1.05, 20);
+            ringGeo.rotateX(Math.PI / 2);
+            
+            const ringLeft = new THREE.Mesh(ringGeo, materials.jointCap);
+            ringLeft.position.set(-0.5, 0, 0);
+            
+            const ringRight = new THREE.Mesh(ringGeo, materials.jointCap);
+            ringRight.position.set(0.5, 0, 0);
+
+            group.add(capLeft, capRight, ringLeft, ringRight);
+            return group;
+        }
+
+        function createPinMesh(radius = 0.32, depth = 1.2) {
+            const group = new THREE.Group();
+            const pinGeo = new THREE.CylinderGeometry(radius, radius, depth, 20);
+            pinGeo.rotateX(Math.PI / 2);
+            const pin = new THREE.Mesh(pinGeo, materials.jointPin);
+            pin.castShadow = true;
+            group.add(pin);
+            return group;
+        }
+
+        function createPivotStandMesh() {
+            const group = new THREE.Group();
+            const baseGeo = new THREE.CylinderGeometry(0.7, 1.0, 0.6, 24);
+            baseGeo.rotateX(Math.PI / 2);
+            const base = new THREE.Mesh(baseGeo, materials.ground);
+            base.position.z = -0.4;
+            base.castShadow = true;
+            group.add(base);
+
+            const pin = createPinMesh(0.35, 1.6);
+            group.add(pin);
+            return group;
+        }
+
+        // --- 4. Instantiate Linkage Meshes ---
+        const linkAD = createLinkMesh(materials.crank, 0.65, 0.35);
+        const linkDF = createLinkMesh(materials.coupler1, 0.6, 0.35);
+        const linkGF = createLinkMesh(materials.rocker1, 0.55, 0.3);
+        const linkKL = createLinkMesh(materials.coupler2, 0.55, 0.3);
+        const linkNL = createLinkMesh(materials.rocker2, 0.55, 0.3);
+        const linkLP = createLinkMesh(materials.coupler2, 0.4, 0.25);
+        const linkGround = createLinkMesh(materials.ground, 0.7, 0.4);
+
+        scene.add(linkAD, linkDF, linkGF, linkKL, linkNL, linkLP, linkGround);
+
+        // Fixed Ground Pivots (A, G, N)
+        const pivotA = createPivotStandMesh();
+        const pivotG = createPivotStandMesh();
+        const pivotN = createPivotStandMesh();
+        scene.add(pivotA, pivotG, pivotN);
+
+        // Moving Joint Pins (D, K, F, L, P)
+        const jointD = createPinMesh();
+        const jointK = createPinMesh();
+        const jointF = createPinMesh();
+        const jointL = createPinMesh();
+        const jointP = createPinMesh();
+        scene.add(jointD, jointK, jointF, jointL, jointP);
+
+        // HTML DOM Node Labels
+        const nodeLabels = {};
+        ['A', 'D', 'K', 'F', 'L', 'N', 'P'].forEach(name => {
+            const div = document.createElement('div');
+            div.className = 'absolute px-1.5 py-0.5 rounded text-[11px] font-bold font-mono tracking-wider bg-slate-900/90 text-sky-400 border border-sky-500/40 shadow-md transition-transform pointer-events-none -translate-x-1/2 -translate-y-1/2';
+            div.textContent = name;
+            labelsContainer.appendChild(div);
+            nodeLabels[name] = div;
+        });
+
+        // --- 5. Dynamic Trajectory Line System ---
+        function createTrajectoryLine(colorHex) {
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(params.maxTrailPoints * 3);
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            const material = new THREE.LineBasicMaterial({
+                color: colorHex,
+                linewidth: 2,
+                transparent: true,
+                opacity: 0.9
+            });
+            
+            const line = new THREE.Line(geometry, material);
+            line.userData = { index: 0, count: 0 };
+            scene.add(line);
+            return line;
+        }
+
+        const trails = {
+            D: createTrajectoryLine(0xf43f5e), // Rose
+            K: createTrajectoryLine(0xfacc15), // Amber
+            F: createTrajectoryLine(0x34d399), // Emerald
+            L: createTrajectoryLine(0xc084fc), // Purple
+            P: createTrajectoryLine(0x38bdf8)  // Cyan
+        };
+
+        function addPointToTrail(trail, pos) {
+            const positions = trail.geometry.attributes.position.array;
+            let idx = trail.userData.index;
+
+            positions[idx * 3] = pos.x;
+            positions[idx * 3 + 1] = pos.y;
+            positions[idx * 3 + 2] = pos.z;
+
+            idx = (idx + 1) % params.maxTrailPoints;
+            trail.userData.index = idx;
+            if (trail.userData.count < params.maxTrailPoints) trail.userData.count++;
+
+            trail.geometry.attributes.position.needsUpdate = true;
+            trail.geometry.setDrawRange(0, trail.userData.count);
+        }
+
+        function clearAllTrails() {
+            Object.values(trails).forEach(t => {
+                t.userData.index = 0;
+                t.userData.count = 0;
+                t.geometry.setDrawRange(0, 0);
+            });
+        }
+
+        // --- 6. Kinematic Solver Engine & Transform Matrix ---
+        function solveCircleIntersection(P1, r1, P2, r2, flip = false) {
+            const dx = P2.x - P1.x;
+            const dy = P2.y - P1.y;
+            const d = Math.hypot(dx, dy);
+
+            if (d > r1 + r2 || d < Math.abs(r1 - r2) || d === 0) {
+                return null; // Linkage assembly condition fails
+            }
+
+            const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+            const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+
+            const x2 = P1.x + (dx * a) / d;
+            const y2 = P1.y + (dy * a) / d;
+
+            const rx = -dy * (h / d);
+            const ry = dx * (h / d);
+
+            return flip ? 
+                new THREE.Vector3(x2 - rx, y2 - ry, P1.z) : 
+                new THREE.Vector3(x2 + rx, y2 + ry, P1.z);
+        }
+
+        /**
+         * Bulletproof Link Transform Update
+         * Connects P1 and P2 perfectly without detachment or stretch distortion!
+         */
+        function updateLinkTransform(linkGroup, P1, P2, zOffset = 0) {
+            const dx = P2.x - P1.x;
+            const dy = P2.y - P1.y;
+            const len = Math.hypot(dx, dy);
+            const angle = Math.atan2(dy, dx);
+
+            // Position group at midpoint
+            const mx = (P1.x + P2.x) / 2;
+            const my = (P1.y + P2.y) / 2;
+            linkGroup.position.set(mx, my, zOffset);
+            
+            // Rotate around Z axis to match P1 -> P2 vector
+            linkGroup.rotation.set(0, 0, angle);
+
+            // Scale ONLY X axis for exact link length, keeping cross-section identical
+            linkGroup.scale.set(len, 1, 1);
+        }
+
+        function updateScreenLabel(labelElem, worldPos) {
+            const v = worldPos.clone().project(camera);
+            if (v.z > 1) {
+                labelElem.style.display = 'none';
+                return;
+            }
+            labelElem.style.display = 'block';
+            const x = (v.x * .5 + .5) * window.innerWidth;
+            const y = (-(v.y * .5) + .5) * window.innerHeight;
+            labelElem.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // --- 7. Main Animation & Update Loop ---
+        let crankAngle = 0;
+        const statusElem = document.getElementById('assembly-status');
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (params.isPlaying) {
+                crankAngle += 0.02 * params.speed * params.direction;
+            }
+
+            // Ground Pivots Coordinates (A, G, N)
+            const A = new THREE.Vector3(-params.d_AG / 2, -2, 0);
+            const G = new THREE.Vector3(params.d_AG / 2, -2, 0);
+            const N = new THREE.Vector3(params.d_AG / 2 + params.d_GN, -2, 0);
+
+            // Position Pivot Supports
+            pivotA.position.set(A.x, A.y, 0);
+            pivotG.position.set(G.x, G.y, 0);
+            pivotN.position.set(N.x, N.y, 0);
+            updateLinkTransform(linkGround, A, N, -0.4);
+
+            // 1. Calculate Input Crank Node D
+            const D = new THREE.Vector3(
+                A.x + params.r_crank * Math.cos(crankAngle),
+                A.y + params.r_crank * Math.sin(crankAngle),
+                0
+            );
+
+            // 2. Solve Loop 1: Joint F (Intersection of D->F and G->F)
+            const F = solveCircleIntersection(D, params.r_coupler1, G, params.r_rocker1, false);
+
+            if (F) {
+                // 3. Find Node K on Link DF (at distance r_DK from D)
+                const dirDF = new THREE.Vector3().subVectors(F, D).normalize();
+                const K = D.clone().add(dirDF.clone().multiplyScalar(params.r_DK));
+
+                // 4. Solve Loop 2: Joint L (Intersection of K->L and N->L)
+                const L = solveCircleIntersection(K, params.r_coupler2, N, params.r_rocker2, true);
+
+                if (L) {
+                    statusElem.textContent = "機構組裝正常";
+                    statusElem.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium";
+
+                    // 5. Node P (Extension along KL)
+                    const dirKL = new THREE.Vector3().subVectors(L, K).normalize();
+                    const P = L.clone().add(dirKL.multiplyScalar(params.r_LP));
+
+                    // Layered Z-offsets to prevent Z-fighting collisions
+                    const zCrank = 0.2;
+                    const zCoupler1 = 0.5;
+                    const zRocker1 = 0.2;
+                    const zCoupler2 = 0.8;
+                    const zRocker2 = 0.5;
+
+                    // Update Joint Pins
+                    jointD.position.set(D.x, D.y, zCoupler1);
+                    jointK.position.set(K.x, K.y, zCoupler2);
+                    jointF.position.set(F.x, F.y, zCoupler1);
+                    jointL.position.set(L.x, L.y, zCoupler2);
+                    jointP.position.set(P.x, P.y, zCoupler2);
+
+                    // Update Links
+                    updateLinkTransform(linkAD, A, D, zCrank);
+                    updateLinkTransform(linkDF, D, F, zCoupler1);
+                    updateLinkTransform(linkGF, G, F, zRocker1);
+                    updateLinkTransform(linkKL, K, L, zCoupler2);
+                    updateLinkTransform(linkNL, N, L, zRocker2);
+                    updateLinkTransform(linkLP, L, P, zCoupler2);
+
+                    // Record Trajectory Trail Points
+                    if (params.showTrail_D) addPointToTrail(trails.D, new THREE.Vector3(D.x, D.y, zCoupler1));
+                    if (params.showTrail_K) addPointToTrail(trails.K, new THREE.Vector3(K.x, K.y, zCoupler2));
+                    if (params.showTrail_F) addPointToTrail(trails.F, new THREE.Vector3(F.x, F.y, zCoupler1));
+                    if (params.showTrail_L) addPointToTrail(trails.L, new THREE.Vector3(L.x, L.y, zCoupler2));
+                    if (params.showTrail_P) addPointToTrail(trails.P, new THREE.Vector3(P.x, P.y, zCoupler2));
+
+                    // HTML Node Labels Mapping
+                    updateScreenLabel(nodeLabels['A'], A);
+                    updateScreenLabel(nodeLabels['D'], D);
+                    updateScreenLabel(nodeLabels['K'], K);
+                    updateScreenLabel(nodeLabels['F'], F);
+                    updateScreenLabel(nodeLabels['L'], L);
+                    updateScreenLabel(nodeLabels['N'], N);
+                    updateScreenLabel(nodeLabels['P'], P);
+                } else {
+                    markAssemblyError("無解 (Loop 2 極限位移)");
+                }
+            } else {
+                markAssemblyError("無解 (Loop 1 死點/長度限制)");
+            }
+
+            // Trail Visibility
+            trails.D.visible = params.showTrail_D;
+            trails.K.visible = params.showTrail_K;
+            trails.F.visible = params.showTrail_F;
+            trails.L.visible = params.showTrail_L;
+            trails.P.visible = params.showTrail_P;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function markAssemblyError(msg) {
+            statusElem.textContent = msg;
+            statusElem.className = "text-[11px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-medium";
+        }
+
+        // --- 8. UI Handlers & Bindings ---
+        function bindSlider(id, paramKey, valId, isFloat = true) {
+            const slider = document.getElementById(id);
+            const valSpan = document.getElementById(valId);
+            slider.addEventListener('input', (e) => {
+                const val = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value);
+                params[paramKey] = val;
+                if (valSpan) valSpan.textContent = val.toFixed(1);
+                clearAllTrails();
+            });
+        }
+
+        bindSlider('param-r_crank', 'r_crank', 'val-r_crank');
+        bindSlider('param-d_AG', 'd_AG', 'val-d_AG');
+        bindSlider('param-d_GN', 'd_GN', 'val-d_GN');
+        bindSlider('param-r_coupler1', 'r_coupler1', 'val-r_coupler1');
+        bindSlider('param-r_DK', 'r_DK', 'val-r_DK');
+        bindSlider('param-r_rocker1', 'r_rocker1', 'val-r_rocker1');
+        bindSlider('param-r_coupler2', 'r_coupler2', 'val-r_coupler2');
+        bindSlider('param-r_rocker2', 'r_rocker2', 'val-r_rocker2');
+
+        // Toggle 2D / 3D Orthographic View
+        const btnToggleView = document.getElementById('btn-toggle-view');
+        const textViewMode = document.getElementById('text-view-mode');
+        btnToggleView.addEventListener('click', () => {
+            params.is2DView = !params.is2DView;
+            if (params.is2DView) {
+                camera.position.set(2, -2, 38);
+                controls.target.set(2, -2, 0);
+                textViewMode.textContent = "切換 3D 自由視角";
+            } else {
+                camera.position.set(2, 2, 36);
+                controls.target.set(0, 0, 0);
+                textViewMode.textContent = "切換 2D 正視角";
+            }
+        });
+
+        // Playback Controls
+        const btnPlay = document.getElementById('btn-play');
+        const iconPlay = document.getElementById('icon-play');
+        btnPlay.addEventListener('click', () => {
+            params.isPlaying = !params.isPlaying;
+            iconPlay.setAttribute('data-lucide', params.isPlaying ? 'pause' : 'play');
+            lucide.createIcons();
+        });
+
+        document.getElementById('btn-reverse').addEventListener('click', () => {
+            params.direction *= -1;
+        });
+
+        document.getElementById('slider-speed').addEventListener('input', (e) => {
+            params.speed = parseFloat(e.target.value);
+            document.getElementById('text-speed').textContent = params.speed.toFixed(1) + 'x';
+        });
+
+        document.getElementById('btn-clear-trails').addEventListener('click', clearAllTrails);
+
+        ['D', 'K', 'F', 'L', 'P'].forEach(key => {
+            document.getElementById(`chk-trail-${key}`).addEventListener('change', (e) => {
+                params[`showTrail_${key}`] = e.target.checked;
+            });
+        });
+
+        document.getElementById('slider-trail-len').addEventListener('input', (e) => {
+            params.maxTrailPoints = parseInt(e.target.value);
+            clearAllTrails();
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            sidebar.classList.toggle('translate-x-full');
+        });
+
+        // Presets
+        const presets = {
+            classic: { r_crank: 3.0, d_AG: 12.0, d_GN: 10.0, r_coupler1: 12.0, r_DK: 6.0, r_rocker1: 8.0, r_coupler2: 11.0, r_rocker2: 10.0 },
+            figure8: { r_crank: 2.8, d_AG: 10.0, d_GN: 9.0, r_coupler1: 10.0, r_DK: 4.5, r_rocker1: 7.0, r_coupler2: 13.0, r_rocker2: 8.5 },
+            asymmetric: { r_crank: 3.5, d_AG: 14.0, d_GN: 8.0, r_coupler1: 14.0, r_DK: 8.0, r_rocker1: 9.0, r_coupler2: 10.0, r_rocker2: 12.0 },
+            compact: { r_crank: 2.0, d_AG: 8.0, d_GN: 7.0, r_coupler1: 8.0, r_DK: 4.0, r_rocker1: 5.5, r_coupler2: 8.0, r_rocker2: 7.0 }
+        };
+
+        document.getElementById('preset-select').addEventListener('change', (e) => {
+            const p = presets[e.target.value];
+            if (!p) return;
+            Object.assign(params, p);
+            
+            for (const key in p) {
+                const input = document.getElementById(`param-${key}`);
+                const valSpan = document.getElementById(`val-${key}`);
+                if (input) input.value = p[key];
+                if (valSpan) valSpan.textContent = p[key].toFixed(1);
+            }
+            clearAllTrails();
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        lucide.createIcons();
+        animate();
+    </script>
+</body>
+</html>

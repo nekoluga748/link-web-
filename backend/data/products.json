@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p001",
+    "name": "WIB4（Watt I B4）",
+    "category": "近似直線／長行程輸出",
+    "motion": "單一旋轉輸入 · 近似直線輸出",
+    "input": "旋轉",
+    "output": "近似直線",
+    "usage": "包裝推料機、自動送料機、推桿機構、壓合設備、分料裝置",
+    "description": "Watt-I 鏈：機架與輸入皆在第一組四連桿（論文 WI_B4）。兩組四連桿共用一桿，耦桿點可形成高重複性近似直線軌跡；結構簡單、易加工、傳動效率佳，適合高速連續循環。",
+    "image": null,
+    "type": "WIB4"
+  },
+  {
+    "id": "p002",
+    "name": "WIT4（Watt I T4）",
+    "category": "近似直線／長行程輸出",
+    "motion": "單一旋轉輸入 · 長行程近似直線",
+    "input": "旋轉",
+    "output": "長行程／長弧形軌跡",
+    "usage": "長行程送料、封口設備、自動搬運、推送平台",
+    "description": "Watt-I 鏈：固定桿配置異於 B4（論文 WI_T4）。輸入在四連桿側，可形成較長行程或長弧軌跡，適合狹長空間並可降低滑軌需求。",
+    "image": null,
+    "type": "WIT4"
+  },
+  {
+    "id": "p003",
+    "name": "WIIB4（Watt II B4）",
+    "category": "位移放大／複合傳動",
+    "motion": "兩級四連桿逐步傳遞 · 位移放大",
+    "input": "旋轉",
+    "output": "複合曲線",
+    "usage": "印刷設備、紡織設備、包裝設備、自動搬運設備",
+    "description": "Watt-II 鏈：第二組四連桿為主要工作迴路（論文 WII_B4）。運動由兩組逐步傳遞，可放大位移、降低輸出速度，運動柔順，適合大型設備長時間運轉。",
+    "image": null,
+    "type": "WIIB4"
+  },
+  {
+    "id": "p004",
+    "name": "WIIT4（Watt II T4）",
+    "category": "位移放大／複合傳動",
+    "motion": "第二組四連桿主導 · 大行程複雜輸出",
+    "input": "旋轉",
+    "output": "複雜輸出／大行程",
+    "usage": "專用機、特殊搬運、自動組裝設備",
+    "description": "Watt-II 鏈：固定桿配置異於 B4，第二組主導（論文 WII_T4）。可形成較複雜輸出與大行程，耦桿曲線可依需求客製，適合特殊工作循環。",
+    "image": null,
+    "type": "WIIT4"
+  },
+  {
+    "id": "p005",
+    "name": "B4SIII（Stephenson III B4）",
+    "category": "固定軸擺動輸出",
+    "motion": "單一旋轉輸入 · 固定軸擺動",
+    "input": "旋轉",
+    "output": "固定軸擺動（擺角可調）",
+    "usage": "雨刷、翻蓋機、搖臂、包裝折盒、自動門",
+    "description": "Stephenson-III 鏈：四連桿加雙連桿，機架與輸入在核心四連桿（論文 SIII_B4）。輸出多為固定軸擺動且擺角可調；結構緊湊、高速性能佳。",
+    "image": null,
+    "type": "B4SIII"
+  },
+  {
+    "id": "p006",
+    "name": "B5SIII（Stephenson III B5）",
+    "category": "複合特殊軌跡輸出",
+    "motion": "五連桿迴路輸入 · 複合非等速運動",
+    "input": "旋轉",
+    "output": "複合運動（非等速）",
+    "usage": "包裝設備、印刷設備、特殊加工設備、專用機",
+    "description": "Stephenson-III 鏈：輸入位於五連桿迴路（論文 SIII_B5）。可形成複合非等速輸出，耦桿曲線自由度高，適合客製化特殊動作。",
+    "image": null,
+    "type": "B5SIII"
+  },
+  {
+    "id": "p007",
+    "name": "T4SI（Stephenson I T4）",
+    "category": "位置姿態導引輸出",
+    "motion": "四連桿主驅動 · 位置姿態導引",
+    "input": "旋轉",
+    "output": "位置與姿態控制",
+    "usage": "機械手、自動取放、導引平台、定位裝置",
+    "description": "Stephenson-I 鏈：固定桿在外側迴路，四連桿主驅動（論文 SI_T4）。運動平順，可兼顧位置與姿態，定位精度高、中高速穩定。",
+    "image": null,
+    "type": "T4SI"
+  },
+  {
+    "id": "p008",
+    "name": "T5SII（Stephenson II T5）",
+    "category": "位置姿態導引輸出",
+    "motion": "五連桿側主導 · 非對稱導引運動",
+    "input": "旋轉",
+    "output": "位置姿態複合運動",
+    "usage": "自動組裝、醫療設備、精密定位平台、機械手末端",
+    "description": "Stephenson-II 鏈：五連桿側參與主運動（論文 SII_T5）。可形成非對稱導引曲線，適合精密設備的複雜工作循環。",
+    "image": null,
+    "type": "T5SII"
+  },
+  {
+    "id": "p009",
+    "name": "B5SII（Stephenson II B5）",
+    "category": "複合特殊軌跡輸出",
+    "motion": "五連桿迴路輸入 · 高自由度導引",
+    "input": "旋轉",
+    "output": "複合軌跡（可高度客製化）",
+    "usage": "機械手末端、自動化專用機、特殊搬運設備、導引平台",
+    "description": "Stephenson-II 鏈：輸入在五連桿迴路（論文 SII_B5）。工作點軌跡可高度客製並兼顧姿態，設計自由度高，適合針對特定工作最佳化。",
+    "image": null,
+    "type": "B5SII"
+  }
+]
